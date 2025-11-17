@@ -1,0 +1,20 @@
+# Node modules
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment files
+.env
+
+# Docker artifacts
+*.log
+*.pid
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VScode
+.vscode/

@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: micro_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: microcatalog
+      MYSQL_USER: microuser
+      MYSQL_PASSWORD: micropass
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    ports:
+      - "3306:3306"
+
+  api:
+    build: .
+    container_name: micro_api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "4000:4000"
